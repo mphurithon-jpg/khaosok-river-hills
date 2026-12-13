@@ -267,6 +267,12 @@ window.addEventListener('resize',()=>{const bb=document.getElementById('bar');if
 document.addEventListener('click',e=>{
   if(e.target.id==='reqmodal'){closeReq();return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.req!=null){
+    if(b.dataset.req&&b.dataset.slug)addItem(b.dataset.req,b.dataset.slug);
+    updateSummary();
+    if(page==='booking'){const f=document.getElementById('bf');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});return}
+    sheet(false);openReq();return;
+  }
   if(b.dataset.act==='openreq'){sheet(false);openReq();return}
   if(b.dataset.act==='closereq'){closeReq();return}
   if(b.dataset.act==='sheet'){sheet(true);return}
@@ -364,7 +370,7 @@ function header(){
   const nav=[['index','nav_home'],['rooms','nav_rooms'],['tours','nav_tours'],['transfers','nav_transfers']];
   return `<header class="hd"><a class="logo" href="index.html"><span class="lm">⛰</span><span>KHAOSOK<br>RIVER HILLS<small>RESORT</small></span></a>
  <input type="checkbox" id="mt"><label for="mt" class="burger">☰</label>
- <nav>${nav.map(([p,k])=>`<a href="${p}.html" class="${p===page?'act':''}">${t(k)}</a>`).join('')}<a class="btn" href="booking.html">${t('nav_book')}</a></nav>
+ <nav>${nav.map(([p,k])=>`<a href="${p}.html" class="${p===page?'act':''}">${t(k)}</a>`).join('')}<button type="button" class="btn" data-req>${t('nav_book')}</button></nav>
  <button id="lang" class="lang" aria-label="language">${t('switch')}</button></header>`;
 }
 function footer(){
@@ -429,7 +435,7 @@ function tourDetail(it){
         ${it.excludes?`<h3>${t('excludes')}</h3>${list(it.excludes)}`:''}
         ${it.bring?`<h3>${t('bring')}</h3>${list(it.bring)}`:''}
         ${it.notes?`<h3>${t('notes')}</h3><p>${esc(L(it.notes))}</p>`:''}
-        <p class="acts"><button type="button" class="btn sel big" data-sel="tours" data-slug="${it.slug}"></button></p>
+        <p class="acts"><button type="button" class="btn sel big" data-sel="tours" data-slug="${it.slug}"></button><button type="button" class="btn big" data-req="tours" data-slug="${it.slug}">${t('request')}</button></p>
       </div>
     </article>
     ${policyBlock()}
@@ -440,7 +446,7 @@ function tourDetail(it){
 function toursHome(){
   const featured=(D.tours||[]).filter(x=>['01-village-tour-khaosok','04-full-day-lake-diamond-cave','18-night-safari'].includes(x.slug));
   return `<section class="hero"><div class="hi"><h1>${t('hero_title')}</h1><p>${t('hero_sub')}</p>
-    <a class="btn big" href="booking.html">${t('hero_cta')}</a> <a class="btn ghost big" href="rooms.html">${t('hero_rooms')}</a></div></section>
+    <button type="button" class="btn big" data-req>${t('hero_cta')}</button> <a class="btn ghost big" href="rooms.html">${t('hero_rooms')}</a></div></section>
     <section class="why">${[1,2,3].map(n=>`<div><span>${['🌿','🏞','🚤'][n-1]}</span><h3>${t('why'+n)}</h3><p>${t('why'+n+'d')}</p></div>`).join('')}</section>
     ${photoSection()}
     ${shop(`<section class="wrap"><h2>${t('featured_rooms')}</h2>${grid('rooms')}
@@ -508,6 +514,7 @@ function requestFormHtml(id){
 }
 function bookingPage(){
   return `<section class="wrap bk"><div class="panel"><h1>${t('book_title')}</h1><p>${t('book_sub')}</p>
+    <div class="recap" id="bk-recap"></div>
     <p class="meta bk-hint">${t('bk_hint')} <a href="rooms.html">${t('nav_rooms')}</a> · <a href="tours.html">${t('nav_tours')}</a> · <a href="transfers.html">${t('nav_transfers')}</a></p>
     ${requestFormHtml('bf')}${note()}</div>
     ${policyBlock()}
@@ -542,10 +549,14 @@ function bindRequestForm(f){
   const ln=f.querySelector('[data-ln]');
   if(ln)ln.onclick=()=>{const s=summaryText(f);copy(s).then(()=>{msg.textContent=t('copied')}).catch(()=>{});window.open(S.line_url,'_blank')};
 }
+function recapHtml(){
+  const c=calc();
+  return `<div><span>${t('grand')}</span><b>${baht(c.grand)}</b></div>${(!B.checkin||!B.checkout)?`<p class="warn">${t('recap_dates')}</p>`:''}${!c.room?`<p class="warn">${t('recap_room')}</p>`:''}`;
+}
 function openReq(){
   const m=document.getElementById('reqmodal');if(!m)return;
   const c=calc();
-  document.getElementById('rq-recap').innerHTML=`<div><span>${t('grand')}</span><b>${baht(c.grand)}</b></div>${(!B.checkin||!B.checkout)?`<p class="warn">${t('recap_dates')}</p>`:''}${!c.room?`<p class="warn">${t('recap_room')}</p>`:''}`;
+  document.getElementById('rq-recap').innerHTML=recapHtml();
   m.classList.add('open');document.body.classList.add('modal-open');
   const n=m.querySelector('input[name=name]');if(n)setTimeout(()=>n.focus(),50);
 }
@@ -573,6 +584,7 @@ function render(){
   document.getElementById('main').innerHTML=views[page]();
   document.getElementById('footer').innerHTML=footer();
   updateSummary();
+  const bkr=document.getElementById('bk-recap');if(bkr)bkr.innerHTML=recapHtml();
   document.getElementById('lang').onclick=()=>{lang=lang==='en'?'th':'en';localStorage.setItem('lang',lang);render()};
   document.querySelectorAll('.gal .nx').forEach(b=>b.onclick=()=>{const im=[...b.parentNode.querySelectorAll('img')],i=im.findIndex(x=>x.classList.contains('on'));im[i].classList.remove('on');im[(i+1)%im.length].classList.add('on')});
   document.querySelectorAll('form.rq').forEach(bindRequestForm);
