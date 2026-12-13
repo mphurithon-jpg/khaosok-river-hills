@@ -94,3 +94,5 @@ body{padding-bottom:70px}
 }
 @media(max-width:640px){.bar-in{gap:8px}.bar label{flex:1 1 40%}.bar .nts{flex:1 1 100%;text-align:center}}
 
+.price .rp{display:block}.price .rpn{display:block;font-weight:400;color:#667;font-size:.82em;margin-top:2px}.price .rpn a{color:#667}
+.rdiff{color:#556}

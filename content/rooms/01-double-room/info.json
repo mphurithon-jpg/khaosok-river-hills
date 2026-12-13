@@ -18,8 +18,8 @@
     "th": "เตียงคิงไซซ์ 1 เตียง"
   },
   "price": {
-    "en": "Price on request / book via Booking.com",
-    "th": "สอบถามราคา / จองผ่าน Booking.com"
+    "en": "฿3,500 / night until 31 Dec 2026 · ฿2,800 / night from 1 Jan 2027",
+    "th": "฿3,500 / คืน ถึง 31 ธ.ค. 2569 · ฿2,800 / คืน ตั้งแต่ 1 ม.ค. 2570"
   },
   "booking_url": "https://www.booking.com/hotel/th/khaosok-river-hills-resort-ekhaask-riew-rhils-riis-rth.th.html",
   "features": {
@@ -43,5 +43,18 @@
       "ตู้นิรภัย ไดร์เป่าผม และของใช้ในห้องน้ำ",
       "WiFi ฟรี"
     ]
+  },
+  "pricing": {
+    "per_night": [
+      {
+        "until": "2026-12-31",
+        "price": 3500
+      },
+      {
+        "from": "2027-01-01",
+        "price": 2800
+      }
+    ],
+    "guests": 2
   }
 }

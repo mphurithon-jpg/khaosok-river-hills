@@ -57,3 +57,15 @@ Prices come from a `"pricing"` block in each `info.json` (optional; no block = s
 - Tour, price depends on group size: `"pricing": {"per": "person", "tiers": [{"min": 1, "price": 3200}, {"min": 2, "price": 2500}]}`
 - Tour with separate prices: `"pricing": {"roles": {"adult": 2500, "child": 1800}}` (roles: adult, child, rider, passenger)
 - Transfer priced by destination: `"pricing": {"per": "person", "options_from": "shared_phuket"}` (uses the rows in `content/transport.json`).
+
+
+### Room prices by date (seasonal)
+
+Room prices are per room, per night, for 2 guests, in THB. `"per_night"` can be a plain number (same price every night) or a list of date ranges:
+```
+"pricing": {"per_night": [
+  {"until": "2026-12-31", "price": 3500},
+  {"from": "2027-01-01", "price": 2790}
+], "guests": 2}
+```
+A range can have `"from"`, `"until"` or both (both inclusive). The room total adds up the price of each night of the stay, so a stay from 30 Dec 2026 to 2 Jan 2027 is 2 nights at the December price plus 1 night at the January price. The summary shows that breakdown when a stay crosses seasons. A night that no range covers is shown as "price on request". Room cards show both season prices. To change a price, edit the numbers in `content/rooms/<room>/info.json` (also keep the `"price"` text in sync, it is used in the booking form). Prices on the website may differ from Booking.com and are confirmed when booking.

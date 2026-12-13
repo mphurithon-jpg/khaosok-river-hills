@@ -24,6 +24,44 @@ let B=(function(){
 })();
 const saveB=()=>{try{localStorage.setItem(BK_KEY,JSON.stringify(B))}catch(e){}};
 const baht=n=>'฿'+Number(n).toLocaleString('en-US');
+/* Room pricing: per_night is a number, or a list of date ranges [{until,price},{from,price},{from,until,price}] */
+function seasonsOf(it){
+  const pn=it&&it.pricing&&it.pricing.per_night;
+  if(typeof pn==='number'&&pn>0)return [{price:pn}];
+  if(Array.isArray(pn))return pn.filter(x=>x&&typeof x.price==='number'&&x.price>0);
+  return null;
+}
+function priceForDate(it,date){
+  const ss=seasonsOf(it);if(!ss)return null;
+  for(const x of ss){if((!x.from||date>=x.from)&&(!x.until||date<=x.until))return x.price}
+  return null;
+}
+const addDays=(s,n)=>{const d=dOf(s);d.setDate(d.getDate()+n);return isoOf(d)};
+function stayPrices(it){
+  const n=nights();if(!n||!seasonsOf(it))return null;
+  const out=[];for(let i=0;i<n;i++){const dt=addDays(B.checkin,i),pr=priceForDate(it,dt);if(pr==null)return null;out.push({date:dt,price:pr})}
+  return out;
+}
+function groupNights(list){
+  const g=[];list.forEach(x=>{const l=g[g.length-1];if(l&&l.price===x.price){l.n++;l.to=x.date}else g.push({price:x.price,n:1,from:x.date,to:x.date})});
+  return g;
+}
+const fmtShort=s=>dOf(s).toLocaleDateString(lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'short'});
+function seasonText(it){
+  const ss=seasonsOf(it);if(!ss)return '';
+  if(ss.length===1&&!ss[0].from&&!ss[0].until)return baht(ss[0].price)+' / '+t('night_word');
+  return ss.map(x=>{
+    let w='';
+    if(x.until&&!x.from)w=t('until_date')+' '+fmtDate(x.until);
+    else if(x.from&&!x.until)w=t('from_date')+' '+fmtDate(x.from);
+    else if(x.from&&x.until)w=fmtShort(x.from)+' – '+fmtDate(x.until);
+    return baht(x.price)+' / '+t('night_word')+(w?' '+w:'');
+  }).join(' · ');
+}
+function roomCardPrice(it){
+  const txt=seasonText(it);if(!txt)return '';
+  return '<span class="rp">'+esc(txt)+'</span><small class="rpn">'+t('rate_for_2')+(it.booking_url?' · <a href="'+esc(it.booking_url)+'" target="_blank" rel="noopener">Booking.com</a>':'')+'</small>';
+}
 const fmtDate=s=>dOf(s).toLocaleDateString(lang==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',year:'numeric'});
 const nightsTxt=n=>lang==='th'?n+' คืน':n+(n===1?' night':' nights');
 function nights(){
@@ -71,9 +109,14 @@ function calc(){
   const o={nts,room:null,tours:[],transfers:[],sub:{room:0,tours:0,transfers:0},req:{room:false,tours:false,transfers:false},reqNames:[]};
   const rm=findIt('rooms',B.room);
   if(rm){
-    const pn=rm.pricing&&rm.pricing.per_night;
-    if(pn&&nts){o.room={it:rm,cost:pn*nts,pn};o.sub.room=pn*nts}
-    else{o.room={it:rm,cost:null,pn:pn||null};o.req.room=true;o.reqNames.push(L(rm.name))}
+    const sp=stayPrices(rm);
+    if(sp){
+      const cost=sp.reduce((a,x)=>a+x.price,0),groups=groupNights(sp);
+      o.room={it:rm,cost,groups,detail:groups.map(g=>g.n+' × '+baht(g.price)+(groups.length>1?' ('+fmtShort(g.from)+(g.n>1?'–'+fmtShort(g.to):'')+')':'')).join(' + ')};
+      o.sub.room=cost;
+    }else{
+      o.room={it:rm,cost:null,season:seasonText(rm)};o.req.room=true;o.reqNames.push(L(rm.name));
+    }
   }
   Object.keys(B.tours).forEach(slug=>{
     const it=findIt('tours',slug),e=B.tours[slug];if(!it)return;
@@ -118,6 +161,7 @@ function summaryHtml(){
       <p class="meta" id="req-note"></p>
     </div>
     ${page==='booking'?'':`<a class="btn big" href="booking.html#bf">${t('req_booking')}</a>`}
+    <p class="meta rdiff">${t('price_diff_note')}</p>
     <p class="meta">${t('sum_note')}</p>
   </div>`;
 }
@@ -154,7 +198,7 @@ function updateSummary(){
   let h='';
   if(c.room){
     const it=c.room.it;
-    const sub=c.room.cost!=null?baht(c.room.pn)+' × '+nightsTxt(c.nts):(c.room.pn?baht(c.room.pn)+' '+t('per_night')+' · '+t('choose_dates'):t('on_request'));
+    const sub=c.room.cost!=null?c.room.detail:(c.room.season?(nights()?t('no_rate_dates'):t('choose_dates'))+'<br>'+esc(c.room.season):t('on_request'));
     h='<div class="si"><div class="sh"><b>'+esc(L(it.name))+'</b><span class="sc">'+(c.room.cost!=null?baht(c.room.cost):'<i>'+t('on_request')+'</i>')+xBtn('rooms',it.slug)+'</span></div><small>'+sub+'</small>'+(it.guests&&B.guests>it.guests?'<small class="warn">'+t('cap_warn').replace('{n}',it.guests)+'</small>':'')+'</div>';
   }else h='<p class="empty">'+t('none_room')+'</p>';
   $('selected-room-display').innerHTML=h;
@@ -191,7 +235,7 @@ function summaryText(f){
   const ln=[t('wa_greeting'),t('f_name')+': '+g('name'),t('f_phone')+': '+g('phone'),
     t('f_checkin')+': '+(B.checkin?fmtDate(B.checkin):'-'),t('f_checkout')+': '+(B.checkout?fmtDate(B.checkout):'-'),
     t('sum_nights')+': '+(c.nts||'-'),t('f_guests')+': '+B.guests];
-  ln.push(t('f_room')+': '+(c.room?L(c.room.it.name)+(c.room.cost!=null?' ('+baht(c.room.pn)+' × '+nightsTxt(c.nts)+' = '+baht(c.room.cost)+')':' ('+t('on_request')+')'):'-'));
+  ln.push(t('f_room')+': '+(c.room?L(c.room.it.name)+(c.room.cost!=null?' ('+c.room.detail+' = '+baht(c.room.cost)+')':' ('+t('on_request')+')'):'-'));
   ln.push(t('sum_tours')+': '+(c.tours.length?'':'-'));
   c.tours.forEach(({it,r})=>ln.push('  - '+L(it.name)+': '+(r?(r.parts.join(' + ')+' = '+baht(r.cost)):t('on_request'))));
   ln.push(t('sum_transfers')+': '+(c.transfers.length?'':'-'));
@@ -273,7 +317,7 @@ function card(it,type,opts={}){
     ${it.duration?`<p class="meta">${t('duration')}: ${esc(L(it.duration))}</p>`:''}
     ${it.times?`<p class="meta">${esc(L(it.times))}</p>`:''}
     ${f.length?`<ul class="feat">${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
-    <p class="price">${priceOf(it)}</p>
+    ${type==='rooms'&&seasonsOf(it)?'<p class="price">'+roomCardPrice(it)+'</p>':'<p class="price">'+priceOf(it)+'</p>'}
     <div class="acts"><button type="button" class="btn sel" data-sel="${type}" data-slug="${it.slug}"></button><a class="btn ghost2" href="booking.html?${type}=${it.slug}">${t('request')}</a>${more}</div>
   </div></article>`;
 }

@@ -6,7 +6,7 @@ rooms_title:"Room types",tours_title:"Tours & activities",transfers_title:"Trans
 gallery_title:"Life at the resort",gallery_sub:"Real photos from the grounds, the river, breakfast and our rooms.",
 guests:"Guests",size:"Size",beds:"Beds",duration:"Duration",request:"Request this",details:"Details",back_tours:"All tours",
 price_from:"From",includes:"What's included",excludes:"What's not included",bring:"What to bring",itinerary:"Itinerary",times:"Tour times",highlights:"Highlights",notes:"Please note",
-placeholder_note:"Room rates are on request — check live prices on Booking.com or ask us on WhatsApp. Tour and listed transfer prices are from the resort’s current list, in Thai baht. National Park and pier fees are often extra.",
+placeholder_note:"Room prices are per room per night for 2 guests and may differ from Booking.com; the final price is confirmed when you book. Tour and listed transfer prices are from the resort’s current list, in Thai baht. National Park and pier fees are often extra.",
 book_title:"Booking request",book_sub:"No payment online. Send us a request on WhatsApp and the resort will confirm availability and price.",
 f_name:"Full name",f_phone:"Phone",f_checkin:"Check-in",f_checkout:"Check-out",f_guests:"Guests",f_room:"Room type",f_tour:"Add tour (optional)",f_transfer:"Transfer (optional)",f_note:"Notes",none:"— None —",
 send_email:"Send request by email",send_line:"Contact us on LINE",send_wa:"Send on WhatsApp",
@@ -24,7 +24,7 @@ rooms_title:"ประเภทห้องพัก",tours_title:"ทัวร�
 gallery_title:"บรรยากาศที่รีสอร์ท",gallery_sub:"รูปจริงจากบริเวณรีสอร์ท แม่น้ำ อาหารเช้า และห้องพัก",
 guests:"ผู้เข้าพัก",size:"ขนาด",beds:"เตียง",duration:"ระยะเวลา",request:"ขอจองรายการนี้",details:"รายละเอียด",back_tours:"ทัวร์ทั้งหมด",
 price_from:"เริ่มต้น",includes:"รายการที่รวมอยู่",excludes:"รายการที่ไม่รวม",bring:"สิ่งที่ควรเตรียม",itinerary:"กำหนดการ",times:"รอบออกเดินทาง",highlights:"ไฮไลต์",notes:"หมายเหตุ",
-placeholder_note:"ราคาห้องพักสอบถามได้ — ดูราคาล่าสุดบน Booking.com หรือสอบถามทาง WhatsApp ราคาทัวร์และรถรับส่งที่แสดงมาจากรายการราคาปัจจุบันของรีสอร์ท เป็นเงินบาท ค่าเข้าอุทยานและค่าธรรมเนียมท่าเรือมักไม่รวมในราคา",
+placeholder_note:"ราคาห้องพักเป็นราคาต่อห้องต่อคืน สำหรับ 2 ท่าน อาจต่างจาก Booking.com และจะยืนยันราคาสุดท้ายเมื่อทำการจอง ราคาทัวร์และรถรับส่งที่แสดงมาจากรายการราคาปัจจุบันของรีสอร์ท เป็นเงินบาท ค่าเข้าอุทยานและค่าธรรมเนียมท่าเรือมักไม่รวมในราคา",
 book_title:"ส่งคำขอจอง",book_sub:"ไม่มีการชำระเงินออนไลน์ ส่งคำขอมาทาง WhatsApp แล้วรีสอร์ทจะยืนยันห้องว่างและราคาให้",
 f_name:"ชื่อ-นามสกุล",f_phone:"เบอร์โทร",f_checkin:"วันเช็กอิน",f_checkout:"วันเช็กเอาต์",f_guests:"จำนวนผู้เข้าพัก",f_room:"ประเภทห้อง",f_tour:"เพิ่มทัวร์ (ไม่บังคับ)",f_transfer:"รถรับส่ง (ไม่บังคับ)",f_note:"หมายเหตุ",none:"— ไม่เลือก —",
 send_email:"ส่งคำขอทางอีเมล",send_line:"ติดต่อทาง LINE",send_wa:"ส่งทาง WhatsApp",
@@ -67,3 +67,7 @@ role_person:"ผู้ร่วมทริป",role_adult:"ผู้ใหญ�
 sum_note:"เป็นราคาโดยประมาณ รายการที่ระบุว่าสอบถามราคาไม่รวมในยอดรวม อาจมีค่าธรรมเนียมอุทยานหรือท่าเรือและค่าใช้จ่ายอื่นเพิ่มเติม ทางรีสอร์ตจะยืนยันราคาสุดท้าย"
 });
 
+Object.assign(window.I18N.en,{night_word:"night",until_date:"until",from_date:"from",rate_for_2:"per room, for 2 guests",
+no_rate_dates:"No rate for these dates",price_diff_note:"Prices on this website may differ from Booking.com. The final price is confirmed when you book."});
+Object.assign(window.I18N.th,{night_word:"คืน",until_date:"ถึง",from_date:"ตั้งแต่",rate_for_2:"ต่อห้อง สำหรับ 2 ท่าน",
+no_rate_dates:"ไม่มีราคาสำหรับวันที่เลือก",price_diff_note:"ราคาบนเว็บไซต์นี้อาจต่างจาก Booking.com ราคาสุดท้ายจะยืนยันเมื่อทำการจอง"});
