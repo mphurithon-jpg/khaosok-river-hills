@@ -153,3 +153,7 @@ body.sheet .sum{position:static;height:100%;max-height:none;border-radius:16px 1
 .sum-foot .btn.big{display:block;width:100%;text-align:center}
 @media(min-width:900px){.sum-box{display:none}.sum-head{padding-bottom:6px}}
 
+
+/* email button */
+.btn.em{background:#2b579a}
+.btn.em:hover{background:#3a6db5}

@@ -374,7 +374,7 @@ function footer(){
  ${wa?`${t('whatsapp')}: ${wa}<br>`:''}
  ${S.phone&&!waList.length?`${t('phone')}: ${esc(S.phone)}<br>`:''}
  ${S.line_id?`${t('line')}: ${esc(S.line_id)}<br>`:''}
- ${S.email?`${t('email')}: ${esc(S.email)}`:''}
+ ${S.email?`${t('email')}: <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`:''}
  </div>${note()}</footer>`;
 }
 
@@ -498,7 +498,7 @@ function optName(it,type){
 }
 function requestFormHtml(id){
   const waBtns=waList.map(w=>`<button type="button" class="btn wa big" data-wa="${esc(w.url)}">${t('send_wa')}${waList.length>1?' · '+esc(w.label):''}</button>`).join('');
-  const em=S.email?`<button type="button" data-em class="btn big">✉ ${t('send_email')}</button>`:'';
+  const em=S.email?`<button type="button" data-em class="btn em big">✉ ${t('send_email')}</button>`:'';
   const ln=S.line_url?`<button type="button" data-ln class="btn line big">LINE · ${t('send_line')}</button>`:'';
   return `<form id="${id}" class="rq"><div class="two">
     <label>${t('f_name')}<input name="name" required autocomplete="name"></label><label>${t('f_phone')}<input name="phone" type="tel" autocomplete="tel"></label>
@@ -520,6 +520,15 @@ function modalHtml(){
     <div class="recap" id="rq-recap"></div>
     ${requestFormHtml('rf')}</div></div>`;
 }
+function mailSubject(f){
+  const nm=(f.elements.name?f.elements.name.value:'').trim();
+  const dates=B.checkin&&B.checkout?fmtDate(B.checkin)+' - '+fmtDate(B.checkout):(B.checkin?fmtDate(B.checkin):'');
+  return [t('mail_subject'),nm,dates].filter(Boolean).join(' - ');
+}
+function mailtoFor(f){
+  const body=summaryText(f).replace(/\r?\n/g,'\r\n');
+  return 'mailto:'+S.email+'?subject='+encodeURIComponent(mailSubject(f))+'&body='+encodeURIComponent(body);
+}
 function bindRequestForm(f){
   const msg=f.querySelector('.msg'),copy=s=>navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject();
   f.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{
@@ -529,7 +538,7 @@ function bindRequestForm(f){
     copy(s).then(()=>{msg.textContent=t('copied');go()}).catch(()=>go());
   });
   const em=f.querySelector('[data-em]');
-  if(em)em.onclick=()=>{if(!f.reportValidity())return;location.href=`mailto:${S.email}?subject=${encodeURIComponent(t('mail_subject'))}&body=${encodeURIComponent(summaryText(f))}`};
+  if(em)em.onclick=()=>{if(!f.reportValidity())return;location.href=mailtoFor(f)};
   const ln=f.querySelector('[data-ln]');
   if(ln)ln.onclick=()=>{const s=summaryText(f);copy(s).then(()=>{msg.textContent=t('copied')}).catch(()=>{});window.open(S.line_url,'_blank')};
 }
