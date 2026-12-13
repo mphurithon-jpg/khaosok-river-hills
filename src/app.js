@@ -489,19 +489,6 @@ function transfersPage(){
   </section>`;
 }
 
-function firstBaht(p){
-  const m=String(p||'').match(/฿[\d,]+/);
-  return m?m[0]:'';
-}
-function optName(it,type){
-  let n=L(it.name)||'';
-  if(type==='tours'){
-    n=n.replace(/^Khao Sok\s+/i,'').replace(/\s+เขาสก$/,'');
-    const b=firstBaht(L(it.price));
-    if(b) n=`${n} · ${b}`;
-  }
-  return n;
-}
 function requestFormHtml(id){
   const waBtns=waList.map(w=>`<button type="button" class="btn wa big" data-wa="${esc(w.url)}">${t('send_wa')}${waList.length>1?' · '+esc(w.label):''}</button>`).join('');
   const em=S.email?`<button type="button" data-em class="btn em big">✉ ${t('send_email')}</button>`:'';
