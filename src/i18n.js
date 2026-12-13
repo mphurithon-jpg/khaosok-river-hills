@@ -71,3 +71,20 @@ Object.assign(window.I18N.en,{night_word:"night",until_date:"until",from_date:"f
 no_rate_dates:"No rate for these dates",price_diff_note:"Prices on this website may differ from Booking.com. The final price is confirmed when you book."});
 Object.assign(window.I18N.th,{night_word:"คืน",until_date:"ถึง",from_date:"ตั้งแต่",rate_for_2:"ต่อห้อง สำหรับ 2 ท่าน",
 no_rate_dates:"ไม่มีราคาสำหรับวันที่เลือก",price_diff_note:"ราคาบนเว็บไซต์นี้อาจต่างจาก Booking.com ราคาสุดท้ายจะยืนยันเมื่อทำการจอง"});
+
+/* Booking UX: request modal, step hints */
+Object.assign(window.I18N.en,{per_person:"person",selected_short:"✓ Added",close:"Close",
+hint_dates:"Step 1: choose your check-in and check-out dates above.",hint_room:"Step 2: pick a room. Then add tours and transfers if you like.",hint_ready:"Ready? Check the total, then press Request this booking.",
+browse_rooms:"Browse rooms →",browse_tours:"Browse tours →",browse_transfers:"Browse transfers →",
+review_request:"Review & request",req_title:"Send your booking request",req_sub:"No online payment. The resort confirms availability and the final price.",
+recap_dates:"You have not chosen dates yet. You can still send the request and write your dates in the notes.",recap_room:"No room selected. You can still send the request for tours or transfers only.",
+fill_form:"Fill in your details ↓",
+bk_hint:"Your choices and the total are in the summary on the right. To change something, use the summary or browse"});
+Object.assign(window.I18N.th,{per_person:"ท่าน",selected_short:"✓ เพิ่มแล้ว",close:"ปิด",
+hint_dates:"ขั้นที่ 1: เลือกวันเช็กอินและเช็กเอาต์ด้านบน",hint_room:"ขั้นที่ 2: เลือกห้องพัก แล้วเพิ่มทัวร์และรถรับส่งได้ตามต้องการ",hint_ready:"พร้อมแล้ว? ตรวจสอบยอดรวม แล้วกด “ส่งคำขอจองนี้”",
+browse_rooms:"ดูห้องพัก →",browse_tours:"ดูทัวร์ →",browse_transfers:"ดูรถรับส่ง →",
+review_request:"ตรวจสอบและส่งคำขอ",req_title:"ส่งคำขอจองของคุณ",req_sub:"ไม่ต้องชำระเงินออนไลน์ ทางรีสอร์ตจะยืนยันห้องว่างและราคาสุดท้าย",
+recap_dates:"ยังไม่ได้เลือกวันที่ ส่งคำขอได้เลย แล้วแจ้งวันที่ในหมายเหตุ",recap_room:"ยังไม่ได้เลือกห้อง ส่งคำขอเฉพาะทัวร์หรือรถรับส่งได้",
+fill_form:"กรอกข้อมูลของคุณ ↓",
+bk_hint:"รายการที่เลือกและยอดรวมอยู่ในสรุปทางขวา หากต้องการเปลี่ยน ใช้สรุปหรือเลือกที่"});
+

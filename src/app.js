@@ -144,25 +144,29 @@ function stepper(type,slug,role,n,label){
 }
 function summaryHtml(){
   return `<div id="booking-summary" class="sum">
-    <h3>${t('sum_title')}</h3><p class="meta">${t('sum_sub')}</p>
-    <div class="sum-box">
-      <div><span>${t('sum_dates')}</span><b id="summary-dates">-</b></div>
-      <div><span>${t('sum_nights')}</span><b id="summary-nights">-</b></div>
-      <div><span>${t('f_guests')}</span><b id="summary-guests">-</b></div>
+    <div class="sum-head"><div><h3>${t('sum_title')}</h3><p class="next" id="next-hint"></p></div><button type="button" class="sum-close" data-act="closesheet" aria-label="${t('close')}">×</button></div>
+    <div class="sum-scroll">
+      <div class="sum-box">
+        <div><span>${t('sum_dates')}</span><b id="summary-dates">-</b></div>
+        <div><span>${t('sum_nights')}</span><b id="summary-nights">-</b></div>
+        <div><span>${t('f_guests')}</span><b id="summary-guests">-</b></div>
+      </div>
+      <h4>${t('f_room')}</h4><div id="selected-room-display" class="sl"></div>
+      <h4>${t('sum_tours')}</h4><div id="selected-tours-display" class="sl"></div>
+      <h4>${t('sum_transfers')}</h4><div id="selected-transfers-display" class="sl"></div>
+      <p class="meta">${t('sum_note')}</p>
     </div>
-    <h4>${t('f_room')}</h4><div id="selected-room-display" class="sl"></div>
-    <h4>${t('sum_tours')}</h4><div id="selected-tours-display" class="sl"></div>
-    <h4>${t('sum_transfers')}</h4><div id="selected-transfers-display" class="sl"></div>
-    <div class="tot">
-      <div><span>${t('sub_room')}</span><b id="subtotal-room">฿0</b></div>
-      <div><span>${t('sub_tours')}</span><b id="subtotal-tours">฿0</b></div>
-      <div><span>${t('sub_transfers')}</span><b id="subtotal-transfers">฿0</b></div>
-      <div class="gt"><span>${t('grand')}<small>${t('thb')}</small></span><b id="grand-total">฿0</b></div>
-      <p class="meta" id="req-note"></p>
+    <div class="sum-foot">
+      <div class="tot">
+        <div><span>${t('sub_room')}</span><b id="subtotal-room">฿0</b></div>
+        <div><span>${t('sub_tours')}</span><b id="subtotal-tours">฿0</b></div>
+        <div><span>${t('sub_transfers')}</span><b id="subtotal-transfers">฿0</b></div>
+        <div class="gt"><span>${t('grand')}<small>${t('thb')}</small></span><b id="grand-total">฿0</b></div>
+        <p class="meta" id="req-note"></p>
+      </div>
+      ${page==='booking'?`<a class="btn big" href="#bf">${t('fill_form')}</a>`:`<button type="button" class="btn big" data-act="openreq">${t('req_booking')}</button>`}
+      <p class="meta mini">${t('price_diff_note')}</p>
     </div>
-    ${page==='booking'?'':`<a class="btn big" href="booking.html#bf">${t('req_booking')}</a>`}
-    <p class="meta rdiff">${t('price_diff_note')}</p>
-    <p class="meta">${t('sum_note')}</p>
   </div>`;
 }
 function barHtml(){
@@ -173,7 +177,14 @@ function barHtml(){
     <div class="nts" id="bar-nights"></div></div>`;
 }
 const shop=html=>`<div class="shop"><div class="shop-main">${html}</div><aside class="shop-side">${summaryHtml()}</aside></div>`;
+const PH_SLUG=()=>{const x=(D.transfers||[]).find(y=>y.pricing&&y.pricing.options_from);return x?x.slug:''};
 function refreshSelBtns(){
+  const ps=PH_SLUG();
+  document.querySelectorAll('[data-trow]').forEach(b=>{
+    const e=B.transfers[ps],on=!!e&&String(e.opt)===b.dataset.trow;
+    b.classList.toggle('on',on);b.textContent=on?t('selected_short'):t('add_trip');
+  });
+  document.querySelectorAll('.card select[data-act=topt]').forEach(sel=>{const e=B.transfers[sel.dataset.slug];sel.value=e&&e.opt!=null?String(e.opt):''});
   document.querySelectorAll('[data-sel]').forEach(b=>{
     const on=isSel(b.dataset.sel,b.dataset.slug);
     b.classList.toggle('on',on);
@@ -182,6 +193,7 @@ function refreshSelBtns(){
 }
 function updateSummary(){
   const c=calc(),$=id=>document.getElementById(id);
+  const bb=document.getElementById('bar');if(bb)document.documentElement.style.setProperty('--bar-h',bb.offsetHeight+'px');
   const bn=$('bar-nights');
   if(bn)bn.textContent=c.nts?nightsTxt(c.nts):t('choose_dates');
   const ci=$('checkin-date'),co=$('checkout-date'),gc=$('guest-count');
@@ -194,13 +206,14 @@ function updateSummary(){
   $('summary-dates').textContent=B.checkin&&B.checkout?fmtDate(B.checkin)+' → '+fmtDate(B.checkout):(B.checkin?fmtDate(B.checkin):'-');
   $('summary-nights').textContent=c.nts?nightsTxt(c.nts):'-';
   $('summary-guests').textContent=lang==='th'?B.guests+' ท่าน':B.guests+(B.guests===1?' guest':' guests');
+  const nh=$('next-hint');if(nh){nh.textContent=!(B.checkin&&B.checkout)?t('hint_dates'):!B.room?t('hint_room'):t('hint_ready');nh.className='next'+(B.checkin&&B.checkout&&B.room?' ok':'')}
   // room
   let h='';
   if(c.room){
     const it=c.room.it;
     const sub=c.room.cost!=null?c.room.detail:(c.room.season?(nights()?t('no_rate_dates'):t('choose_dates'))+'<br>'+esc(c.room.season):t('on_request'));
     h='<div class="si"><div class="sh"><b>'+esc(L(it.name))+'</b><span class="sc">'+(c.room.cost!=null?baht(c.room.cost):'<i>'+t('on_request')+'</i>')+xBtn('rooms',it.slug)+'</span></div><small>'+sub+'</small>'+(it.guests&&B.guests>it.guests?'<small class="warn">'+t('cap_warn').replace('{n}',it.guests)+'</small>':'')+'</div>';
-  }else h='<p class="empty">'+t('none_room')+'</p>';
+  }else h='<p class="empty">'+t('none_room')+(page!=='rooms'?' <a href="rooms.html">'+t('browse_rooms')+'</a>':'')+'</p>';
   $('selected-room-display').innerHTML=h;
   // tours
   $('selected-tours-display').innerHTML=c.tours.length?c.tours.map(({it,e,r})=>{
@@ -208,7 +221,7 @@ function updateSummary(){
     return '<div class="si"><div class="sh"><b>'+esc(L(it.name))+'</b><span class="sc">'+(r?baht(r.cost):'<i>'+t('on_request')+'</i>')+xBtn('tours',it.slug)+'</span></div>'
      +'<div class="sts">'+roles.map(k=>stepper('tours',it.slug,k,e.c[k]||0,t('role_'+k))).join('')+'</div>'
      +'<small>'+(r?(r.parts.join(' + ')||'-'):t('on_request'))+'</small></div>';
-  }).join(''):'<p class="empty">'+t('none_tours')+'</p>';
+  }).join(''):'<p class="empty">'+t('none_tours')+(page!=='tours'?' <a href="tours.html">'+t('browse_tours')+'</a>':'')+'</p>';
   // transfers
   $('selected-transfers-display').innerHTML=c.transfers.length?c.transfers.map(({it,e,r})=>{
     const rows=transferRows(it);
@@ -220,7 +233,7 @@ function updateSummary(){
     }
     const note=r?(r.dest+': '+e.n+' × '+baht(r.unit)+(r.m===2?' × 2':'')):(rows?t('choose_dest'):t('on_request'));
     return '<div class="si"><div class="sh"><b>'+esc(L(it.name))+'</b><span class="sc">'+(r?baht(r.cost):'<i>'+t('on_request')+'</i>')+xBtn('transfers',it.slug)+'</span></div>'+ctl+'<small>'+esc(note)+'</small></div>';
-  }).join(''):'<p class="empty">'+t('none_transfers')+'</p>';
+  }).join(''):'<p class="empty">'+t('none_transfers')+(page!=='transfers'?' <a href="transfers.html">'+t('browse_transfers')+'</a>':'')+'</p>';
   // totals
   $('subtotal-room').textContent=subTxt(c,'room',!!c.room);
   $('subtotal-tours').textContent=subTxt(c,'tours',c.tours.length>0);
@@ -249,8 +262,22 @@ function summaryText(f){
   [['rooms'],['tours'],['transfers']].forEach(([k])=>{const v=q.get(k);if(v&&findIt(k,v)){addItem(k,v);ch=true}});
   if(ch&&page==='booking')history.replaceState(null,'',location.pathname+location.hash);
 })();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeReq();sheet(false)}});
+window.addEventListener('resize',()=>{const bb=document.getElementById('bar');if(bb)document.documentElement.style.setProperty('--bar-h',bb.offsetHeight+'px')});
 document.addEventListener('click',e=>{
+  if(e.target.id==='reqmodal'){closeReq();return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.act==='openreq'){sheet(false);openReq();return}
+  if(b.dataset.act==='closereq'){closeReq();return}
+  if(b.dataset.act==='sheet'){sheet(true);return}
+  if(b.dataset.act==='closesheet'){sheet(false);return}
+  if(b.dataset.trow!=null){
+    const ps=PH_SLUG();if(!ps)return;
+    const cur=B.transfers[ps];
+    if(cur&&String(cur.opt)===b.dataset.trow)removeItem('transfers',ps);
+    else{addItem('transfers',ps);B.transfers[ps].opt=b.dataset.trow;saveB()}
+    updateSummary();return;
+  }
   if(b.dataset.sel){
     const ty=b.dataset.sel,sl=b.dataset.slug;
     if(isSel(ty,sl))removeItem(ty,sl);else addItem(ty,sl);
@@ -280,7 +307,7 @@ document.addEventListener('change',e=>{
     Object.keys(B.tours).forEach(s=>{const e2=B.tours[s];if(e2.auto)e2.c=defCounts(findIt('tours',s))});
     Object.keys(B.transfers).forEach(s=>{const e2=B.transfers[s];if(e2.auto)e2.n=B.guests});
     saveB();updateSummary();
-  }else if(el.dataset&&el.dataset.act==='topt'){B.transfers[el.dataset.slug].opt=el.value;saveB();updateSummary()}
+  }else if(el.dataset&&el.dataset.act==='topt'){if(!B.transfers[el.dataset.slug]){if(!el.value)return;addItem('transfers',el.dataset.slug)}B.transfers[el.dataset.slug].opt=el.value;saveB();updateSummary()}
   else if(el.dataset&&el.dataset.act==='tdir'){B.transfers[el.dataset.slug].dir=el.value;saveB();updateSummary()}
 });
 
@@ -305,9 +332,13 @@ function badges(it){
   if(it.type) h+=`<span class="badge">${esc(L(it.type))}</span>`;
   return h;
 }
+function destSelect(it){
+  const rows=transferRows(it);
+  return `<label class="dsel">${t('choose_dest')}<select data-act="topt" data-slug="${esc(it.slug)}"><option value="">${t('choose')}</option>${rows.map((x,i)=>`<option value="${i}">${esc(L(x.dest))} · ${baht(x.price)} / ${t('per_person')}</option>`).join('')}</select></label>`;
+}
 function card(it,type,opts={}){
   const f=L(it.features)||[];
-  const more=opts.details?`<a class="btn ghost2" href="tours.html?id=${encodeURIComponent(it.slug)}">${t('details')}</a>`:'';
+  const more=opts.details?`<a class="lnk" href="tours.html?id=${encodeURIComponent(it.slug)}">${t('details')} →</a>`:'';
   return `<article class="card">${gallery(it)}<div class="cb">
     ${type==='tours'?badges(it):''}
     <h3>${esc(L(it.name))}</h3><p>${esc(L(it.description))}</p>
@@ -318,7 +349,8 @@ function card(it,type,opts={}){
     ${it.times?`<p class="meta">${esc(L(it.times))}</p>`:''}
     ${f.length?`<ul class="feat">${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
     ${type==='rooms'&&seasonsOf(it)?'<p class="price">'+roomCardPrice(it)+'</p>':'<p class="price">'+priceOf(it)+'</p>'}
-    <div class="acts"><button type="button" class="btn sel" data-sel="${type}" data-slug="${it.slug}"></button><a class="btn ghost2" href="booking.html?${type}=${it.slug}">${t('request')}</a>${more}</div>
+    ${type==='transfers'&&transferRows(it)?destSelect(it):''}
+    <div class="acts"><button type="button" class="btn sel" data-sel="${type}" data-slug="${it.slug}"></button>${more}</div>
   </div></article>`;
 }
 const grid=(type,listItems,opts)=>`<div class="grid">${(listItems||D[type]).map(i=>card(i,type,opts)).join('')}</div>`;
@@ -397,7 +429,7 @@ function tourDetail(it){
         ${it.excludes?`<h3>${t('excludes')}</h3>${list(it.excludes)}`:''}
         ${it.bring?`<h3>${t('bring')}</h3>${list(it.bring)}`:''}
         ${it.notes?`<h3>${t('notes')}</h3><p>${esc(L(it.notes))}</p>`:''}
-        <p class="acts"><button type="button" class="btn sel big" data-sel="tours" data-slug="${it.slug}"></button><a class="btn ghost2 big" href="booking.html?tours=${it.slug}">${t('request')}</a></p>
+        <p class="acts"><button type="button" class="btn sel big" data-sel="tours" data-slug="${it.slug}"></button></p>
       </div>
     </article>
     ${policyBlock()}
@@ -423,19 +455,21 @@ function toursPage(){
     const it=(D.tours||[]).find(x=>x.slug===id);
     if(it) return tourDetail(it);
   }
-  const blocks=groups(D.tours).map(g=>`<h2 class="cat-h">${esc(g.name||t('tours_title'))}</h2>${grid('tours',g.items,{details:true})}`).join('');
-  return `<section class="wrap"><h1>${t('tours_title')}</h1>${note()}${blocks}${policyBlock()}</section>`;
+  const gs=groups(D.tours);
+  const chips=gs.length>1?`<nav class="chips" aria-label="${t('tours_title')}">${gs.map((g,i)=>`<a href="#cat-${i}">${esc(g.name)} <span>${g.items.length}</span></a>`).join('')}</nav>`:'';
+  const blocks=gs.map((g,i)=>`<h2 class="cat-h" id="cat-${i}">${esc(g.name||t('tours_title'))}</h2>${grid('tours',g.items,{details:true})}`).join('');
+  return `<section class="wrap"><h1>${t('tours_title')}</h1>${note()}${chips}${blocks}${policyBlock()}</section>`;
 }
 
 function transfersPage(){
   const ph=Tport.shared_phuket||{};
-  const rows=(ph.rows||[]).map(r=>`<tr><td>${esc(L(r.dest))}</td><td>฿${Number(r.price).toLocaleString()} / ${lang==='th'?'ท่าน':'person'}</td></tr>`).join('');
+  const rows=(ph.rows||[]).map((r,i)=>`<tr><td>${esc(L(r.dest))}</td><td>฿${Number(r.price).toLocaleString()} / ${lang==='th'?'ท่าน':'person'}</td><td class="ta"><button type="button" class="btn sel mini" data-trow="${i}"></button></td></tr>`).join('');
   const mb=Tport.minibus||{}, pv=Tport.private_van||{}, oth=Tport.shared_other||{};
   return `<section class="wrap"><h1>${t('transfers_title')}</h1>${note()}
     <div class="block" id="shared-phuket">
       <h2>${esc(L(ph.title)||t('transport_shared'))}</h2>
       ${ph.times?`<p class="meta">${esc(L(ph.times))}</p>`:''}
-      ${rows?`<table class="tbl"><thead><tr><th>${t('dest')}</th><th>${t('fare')}</th></tr></thead><tbody>${rows}</tbody></table>`:''}
+      ${rows?`<table class="tbl"><thead><tr><th>${t('dest')}</th><th>${t('fare')}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:''}
       ${ph.notes?`<p>${esc(L(ph.notes))}</p>`:''}
     </div>
     ${oth.title?`<div class="block"><h2>${esc(L(oth.title))}</h2><p>${esc(L(oth.text))}</p></div>`:''}
@@ -462,26 +496,52 @@ function optName(it,type){
   }
   return n;
 }
-function bookingPage(){
-  const opt=(type,none)=>`${none?`<option value="">${t('choose')}</option>`:''}${(D[type]||[]).map(i=>`<option value="${i.slug}">${esc(optName(i,type))}</option>`).join('')}`;
-  const fld=(k,inp,hint)=>`<label>${t(k)}${inp}${hint?`<span class="sel-hint" id="${hint}"></span>`:''}</label>`;
-  const waBtns=waList.map((w,i)=>`<button type="button" class="btn wa big" data-wa="${esc(w.url)}">${t('send_wa')}${waList.length>1?' · '+esc(w.label):''}</button>`).join('');
-  const em=S.email?`<button type="button" id="em" class="btn big">✉ ${t('send_email')}</button>`:'';
-  const ln=S.line_url?`<button type="button" id="ln" class="btn line big">LINE · ${t('send_line')}</button>`:'';
-  return `<section class="wrap bk"><form id="bf" class="panel"><h1>${t('book_title')}</h1><p>${t('book_sub')}</p>
-    <div class="two">
-    ${fld('f_name','<input name="name" required autocomplete="name">')}${fld('f_phone','<input name="phone" type="tel" autocomplete="tel">')}
-    <p class="meta span bk-hint">${t('bk_hint')}</p>
-    ${fld('f_room',`<select name="rooms" data-type="rooms" aria-describedby="hint-rooms">${opt('rooms',1)}</select>`,'hint-rooms')}
-    ${fld('f_tour',`<select name="tours" data-type="tours" aria-describedby="hint-tours">${opt('tours',1)}</select>`,'hint-tours')}${fld('f_transfer',`<select name="transfers" data-type="transfers" aria-describedby="hint-transfers">${opt('transfers',1)}</select>`,'hint-transfers')}
-    <label class="span">${t('f_note')}<textarea name="note" rows="3"></textarea></label>
-    </div>
+function requestFormHtml(id){
+  const waBtns=waList.map(w=>`<button type="button" class="btn wa big" data-wa="${esc(w.url)}">${t('send_wa')}${waList.length>1?' · '+esc(w.label):''}</button>`).join('');
+  const em=S.email?`<button type="button" data-em class="btn big">✉ ${t('send_email')}</button>`:'';
+  const ln=S.line_url?`<button type="button" data-ln class="btn line big">LINE · ${t('send_line')}</button>`:'';
+  return `<form id="${id}" class="rq"><div class="two">
+    <label>${t('f_name')}<input name="name" required autocomplete="name"></label><label>${t('f_phone')}<input name="phone" type="tel" autocomplete="tel"></label>
+    <label class="span">${t('f_note')}<textarea name="note" rows="2"></textarea></label></div>
     <div class="acts">${waBtns}${em}${ln}</div>
-    <p class="meta">${t('copy_hint')}</p><p id="msg" class="meta"></p>${note()}</form>
+    <p class="meta">${t('copy_hint')}</p><p class="meta msg"></p></form>`;
+}
+function bookingPage(){
+  return `<section class="wrap bk"><div class="panel"><h1>${t('book_title')}</h1><p>${t('book_sub')}</p>
+    <p class="meta bk-hint">${t('bk_hint')} <a href="rooms.html">${t('nav_rooms')}</a> · <a href="tours.html">${t('nav_tours')}</a> · <a href="transfers.html">${t('nav_transfers')}</a></p>
+    ${requestFormHtml('bf')}${note()}</div>
     ${policyBlock()}
   </section>`;
 }
-
+function modalHtml(){
+  return `<div id="reqmodal" class="modal" role="dialog" aria-modal="true" aria-label="${t('req_title')}"><div class="modal-box">
+    <button type="button" class="sum-close show" data-act="closereq" aria-label="${t('close')}">×</button>
+    <h2>${t('req_title')}</h2><p class="meta">${t('req_sub')}</p>
+    <div class="recap" id="rq-recap"></div>
+    ${requestFormHtml('rf')}</div></div>`;
+}
+function bindRequestForm(f){
+  const msg=f.querySelector('.msg'),copy=s=>navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject();
+  f.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{
+    if(!f.reportValidity())return;
+    const s=summaryText(f),url=b.dataset.wa;
+    const go=()=>window.open(url+(url.includes('?')?'&':'?')+'text='+encodeURIComponent(s),'_blank');
+    copy(s).then(()=>{msg.textContent=t('copied');go()}).catch(()=>go());
+  });
+  const em=f.querySelector('[data-em]');
+  if(em)em.onclick=()=>{if(!f.reportValidity())return;location.href=`mailto:${S.email}?subject=${encodeURIComponent(t('mail_subject'))}&body=${encodeURIComponent(summaryText(f))}`};
+  const ln=f.querySelector('[data-ln]');
+  if(ln)ln.onclick=()=>{const s=summaryText(f);copy(s).then(()=>{msg.textContent=t('copied')}).catch(()=>{});window.open(S.line_url,'_blank')};
+}
+function openReq(){
+  const m=document.getElementById('reqmodal');if(!m)return;
+  const c=calc();
+  document.getElementById('rq-recap').innerHTML=`<div><span>${t('grand')}</span><b>${baht(c.grand)}</b></div>${(!B.checkin||!B.checkout)?`<p class="warn">${t('recap_dates')}</p>`:''}${!c.room?`<p class="warn">${t('recap_room')}</p>`:''}`;
+  m.classList.add('open');document.body.classList.add('modal-open');
+  const n=m.querySelector('input[name=name]');if(n)setTimeout(()=>n.focus(),50);
+}
+function closeReq(){const m=document.getElementById('reqmodal');if(m)m.classList.remove('open');document.body.classList.remove('modal-open')}
+const sheet=on=>document.body.classList.toggle('sheet',on);
 const views={
   index:toursHome,
   rooms:()=>shop(`<section class="wrap"><h1>${t('rooms_title')}</h1>${note()}${grid('rooms')}</section>`),
@@ -497,47 +557,16 @@ function render(){
   if(!bar){bar=document.createElement('div');bar.id='bar';bar.className='bar';document.getElementById('header').after(bar)}
   bar.innerHTML=barHtml();
   const old=document.getElementById('mbar');if(old)old.remove();
-  document.body.insertAdjacentHTML('beforeend',`<div id="mbar" class="mbar"><div><small>${t('grand')}</small><b id="mobile-grand-total">฿0</b></div><a class="btn ghost2" href="#booking-summary">${t('view_summary')}</a></div>`);
+  document.body.insertAdjacentHTML('beforeend',`<div id="mbar" class="mbar"><div><small>${t('grand')}</small><b id="mobile-grand-total">฿0</b></div><button type="button" class="btn" data-act="sheet">${t('review_request')}</button></div>`);
+  const om=document.getElementById('reqmodal');if(om)om.remove();
+  document.body.insertAdjacentHTML('beforeend',modalHtml());
+  document.body.classList.remove('sheet','modal-open');
   document.getElementById('main').innerHTML=views[page]();
   document.getElementById('footer').innerHTML=footer();
   updateSummary();
   document.getElementById('lang').onclick=()=>{lang=lang==='en'?'th':'en';localStorage.setItem('lang',lang);render()};
   document.querySelectorAll('.gal .nx').forEach(b=>b.onclick=()=>{const im=[...b.parentNode.querySelectorAll('img')],i=im.findIndex(x=>x.classList.contains('on'));im[i].classList.remove('on');im[(i+1)%im.length].classList.add('on')});
-  const f=document.getElementById('bf');
-  if(f){
-    const q=new URLSearchParams(location.search);
-    const updateHint=sel=>{
-      const hint=sel.parentElement.querySelector('.sel-hint');
-      if(!hint) return;
-      const it=(D[sel.dataset.type]||[]).find(x=>x.slug===sel.value);
-      hint.textContent=it?(L(it.price)||''):'';
-    };
-    f.querySelectorAll('select[data-type]').forEach(sel=>{
-      const ty=sel.dataset.type,hint=sel.parentElement.querySelector('.sel-hint');
-      if(ty==='rooms'){
-        sel.value=B.room;updateHint(sel);
-        sel.addEventListener('change',()=>{B.room=sel.value;saveB();updateHint(sel);updateSummary()});
-      }else{
-        sel.addEventListener('change',()=>{
-          if(!sel.value)return;
-          const it=findIt(ty,sel.value);addItem(ty,sel.value);
-          if(hint&&it)hint.textContent='✓ '+t('added_to_summary')+': '+L(it.name);
-          sel.value='';updateSummary();
-        });
-      }
-    });
-    const sendWa=url=>{
-      if(!f.reportValidity())return;
-      const s=summaryText(f);
-      const go=()=>window.open(url+(url.includes('?')?'&':'?')+'text='+encodeURIComponent(s),'_blank');
-      (navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>{document.getElementById('msg').textContent=t('copied');go()}).catch(()=>go());
-    };
-    document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>sendWa(b.dataset.wa));
-    const em=document.getElementById('em');
-    if(em) em.onclick=()=>{if(!f.reportValidity())return;location.href=`mailto:${S.email}?subject=${encodeURIComponent(t('mail_subject'))}&body=${encodeURIComponent(summaryText(f))}`};
-    const ln=document.getElementById('ln');
-    if(ln) ln.onclick=()=>{const s=summaryText(f);(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(()=>{document.getElementById('msg').textContent=t('copied')}).catch(()=>{});window.open(S.line_url,'_blank')};
-  }
+  document.querySelectorAll('form.rq').forEach(bindRequestForm);
 }
 const q=new URLSearchParams(location.search).get('lang');if(q==='th'||q==='en'){lang=q;localStorage.setItem('lang',lang)}
 render();

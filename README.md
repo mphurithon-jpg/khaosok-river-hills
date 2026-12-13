@@ -69,3 +69,11 @@ Room prices are per room, per night, for 2 guests, in THB. `"per_night"` can be 
 ], "guests": 2}
 ```
 A range can have `"from"`, `"until"` or both (both inclusive). The room total adds up the price of each night of the stay, so a stay from 30 Dec 2026 to 2 Jan 2027 is 2 nights at the December price plus 1 night at the January price. The summary shows that breakdown when a stay crosses seasons. A night that no range covers is shown as "price on request". Room cards show both season prices. To change a price, edit the numbers in `content/rooms/<room>/info.json` (also keep the `"price"` text in sync, it is used in the booking form). Prices on the website may differ from Booking.com and are confirmed when booking.
+
+
+### Booking flow (update)
+
+- The check-in bar is sticky at the top on screens 900px and wider. The booking summary sits on the right on every page from 900px up (rooms, tours, tour details, transfers, booking and the home page lists). Its item list scrolls inside the panel, while the totals and the **Request this booking** button stay pinned at the bottom, so the total is always visible. Under 900px a bottom bar shows the total and **Review & request**, which opens the summary as a sheet.
+- Each card has one main button (Select this room / Add to my trip). Tours also have a small Details link. There is no per-card "Request this" any more: the only checkout is **Request this booking** in the summary, which opens a short form (name, phone, notes) with WhatsApp / email / LINE buttons. The same form is on booking.html.
+- Shared van (Phuket): pick the destination from the dropdown on the card, or press Add on a row of the price table on the transfers page.
+- Tours page has category chips at the top for quick jumping.
