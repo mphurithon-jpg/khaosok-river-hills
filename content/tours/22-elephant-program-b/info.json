@@ -37,5 +37,11 @@
   "notes": {
     "en": "Details are from the master price table.",
     "th": "รายละเอียดจากตารางราคาหลัก"
+  },
+  "pricing": {
+    "roles": {
+      "adult": 1500,
+      "child": 1000
+    }
   }
 }

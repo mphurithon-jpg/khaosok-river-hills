@@ -71,5 +71,9 @@
   "notes": {
     "en": "Priced from the flyer and table: ฿800 per person, starting from 2 people, plus ฿200 park fee. A poster we did not have as a file may list ฿1,500 / ฿800.",
     "th": "ราคาตามใบโปรแกรมและตาราง: ฿800 ต่อท่าน เริ่มที่ 2 คน บวกค่าอุทยาน ฿200 โปสเตอร์ที่ยังไม่มีไฟล์อาจระบุ ฿1,500 / ฿800"
+  },
+  "pricing": {
+    "per": "person",
+    "price": 800
   }
 }

@@ -37,5 +37,11 @@
   "notes": {
     "en": "Details are from the master price table. A full elephant-centre itinerary flyer was not among the files we could open. This is typically run with a partner; we do not publish third-party brochure photos.",
     "th": "รายละเอียดจากตารางราคาหลัก ยังไม่มีใบโปรแกรมศูนย์ช้างฉบับเต็มในไฟล์ที่ได้รับ โดยทั่วไปจัดร่วมกับพันธมิตร และเราไม่ใช้รูปจากโบรชัวร์ของที่อื่น"
+  },
+  "pricing": {
+    "roles": {
+      "adult": 2500,
+      "child": 1800
+    }
   }
 }

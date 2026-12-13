@@ -39,5 +39,9 @@
   "notes": {
     "en": "The master table lists this as 13:00–21:00 and also as 5–6 hours (those two figures do not quite match). There is no 1-person price. A poster we did not have as a file may list ฿2,500 / ฿1,800. Park fees likely apply.",
     "th": "ตารางราคาหลักระบุช่วงเวลา 13:00–21:00 และระยะเวลา 5–6 ชั่วโมง ซึ่งไม่ตรงกันพอดี ไม่มีราคา 1 ท่าน โปสเตอร์ที่ยังไม่มีไฟล์อาจระบุ ฿2,500 / ฿1,800 โดยทั่วไปมีค่าเข้าอุทยานเพิ่ม"
+  },
+  "pricing": {
+    "per": "person",
+    "price": 1800
   }
 }

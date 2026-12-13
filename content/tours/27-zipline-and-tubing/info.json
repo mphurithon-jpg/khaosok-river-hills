@@ -37,5 +37,11 @@
   "notes": {
     "en": "Details are from the master price table. Duration on the table is the same 1.5–2 hours as the zipline-only program; please confirm whether tubing is additional time.",
     "th": "รายละเอียดจากตารางราคาหลัก ระยะเวลาในตารางเท่ากับโปรแกรมซิปไลน์อย่างเดียว (1.5–2 ชั่วโมง) กรุณายืนยันว่าการล่องห่วงยางใช้เวลาเพิ่มหรือไม่"
+  },
+  "pricing": {
+    "roles": {
+      "adult": 2200,
+      "child": 1900
+    }
   }
 }

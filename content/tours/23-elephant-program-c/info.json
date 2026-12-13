@@ -39,5 +39,9 @@
   "notes": {
     "en": "Details are from the master price table.",
     "th": "รายละเอียดจากตารางราคาหลัก"
+  },
+  "pricing": {
+    "per": "person",
+    "price": 800
   }
 }

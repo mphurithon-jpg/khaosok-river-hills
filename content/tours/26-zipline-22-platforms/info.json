@@ -39,5 +39,11 @@
   "notes": {
     "en": "Details are from the master price table. This is typically a partner activity (for example a zipline park). We do not publish third-party brochure photos.",
     "th": "รายละเอียดจากตารางราคาหลัก โดยทั่วไปเป็นกิจกรรมของพันธมิตร (เช่น สวนซิปไลน์) และเราไม่ใช้รูปจากโบรชัวร์ของที่อื่น"
+  },
+  "pricing": {
+    "roles": {
+      "adult": 1900,
+      "child": 1600
+    }
   }
 }

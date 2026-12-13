@@ -45,3 +45,15 @@ content/settings.json  ← phone, LINE ID, LINE link, email
 ถ้าสร้างเว็บไม่สำเร็จ แปลว่าไฟล์ JSON พิมพ์ผิด (เช่น ลืมเครื่องหมาย , หรือ ") ข้อความแจ้งเตือนจะบอกชื่อไฟล์
 
 ⚠ ราคา เบอร์โทร ไลน์ไอดี และอีเมลทั้งหมดเป็น **ข้อมูลตัวอย่าง** กรุณาแก้ไขเป็นข้อมูลจริง
+
+---
+## Check-in bar and booking summary (new)
+
+Every page has a **check-in bar** (check-in, check-out, guests, nights) and a **live booking summary** (sticky on the right on desktop; on mobile a bottom bar with the total and a "View summary" link). Visitors add a room, tours and transfers with the buttons on the cards. Choices are kept in the browser (localStorage key `bk1`) and fed into the WhatsApp / email message on the booking page.
+
+Prices come from a `"pricing"` block in each `info.json` (optional; no block = shown as "price on request" and left out of the total):
+- Room: `"pricing": {"per_night": 2500}` → total = per_night × nights.
+- Tour, same price for everyone: `"pricing": {"per": "person", "price": 1800}`
+- Tour, price depends on group size: `"pricing": {"per": "person", "tiers": [{"min": 1, "price": 3200}, {"min": 2, "price": 2500}]}`
+- Tour with separate prices: `"pricing": {"roles": {"adult": 2500, "child": 1800}}` (roles: adult, child, rider, passenger)
+- Transfer priced by destination: `"pricing": {"per": "person", "options_from": "shared_phuket"}` (uses the rows in `content/transport.json`).

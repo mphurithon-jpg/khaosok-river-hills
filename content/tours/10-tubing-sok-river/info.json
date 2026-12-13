@@ -39,5 +39,18 @@
   "notes": {
     "en": "Details are from the master price table. A more detailed flyer was not among the files we could open.",
     "th": "รายละเอียดจากตารางราคาหลัก ยังไม่มีใบโปรแกรมละเอียดในไฟล์ที่ได้รับ"
+  },
+  "pricing": {
+    "per": "person",
+    "tiers": [
+      {
+        "min": 1,
+        "price": 600
+      },
+      {
+        "min": 2,
+        "price": 500
+      }
+    ]
   }
 }

@@ -41,5 +41,9 @@
   "times": {
     "en": "Daily. Morning class 09:00–10:30. Afternoon class 16:00–17:30. Pick-up is 20 minutes before the class starts.",
     "th": "เปิดทุกวัน รอบเช้า 09:00–10:30 น. รอบบ่าย 16:00–17:30 น. รับก่อนเริ่มคลาส 20 นาที"
+  },
+  "pricing": {
+    "per": "person",
+    "price": 1000
   }
 }

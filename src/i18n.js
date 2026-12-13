@@ -36,3 +36,34 @@ type_label:"ประเภท",category:"หมวด",see_all_tours:"ดูท
 transport_shared:"รถตู้ร่วม",transport_bus:"มินิบัส",transport_private:"รถตู้ส่วนตัว",
 dest:"ปลายทาง",fare:"ราคา / ท่าน",thb:"บาท"}
 };
+
+/* Check-in bar and live booking summary */
+Object.assign(window.I18N.en,{
+sum_title:"Your booking summary",sum_sub:"The total updates as you choose.",sum_dates:"Stay",sum_nights:"Nights",
+sum_tours:"Tours & activities",sum_transfers:"Transfers",sub_room:"Room",sub_tours:"Tours",sub_transfers:"Transfers",
+grand:"Estimated total",on_request:"Price on request",on_request_short:"on request",
+none_room:"No room selected yet. Choose one from the list.",none_tours:"No tours added yet.",none_transfers:"No transfers added yet.",
+select_room:"Select this room",selected:"✓ Selected (remove)",add_trip:"Add to my trip",remove:"Remove",
+choose:"— Choose —",choose_dest:"Choose destination",choose_dates:"Choose dates",one_way:"One way",round_trip:"Round trip (×2)",per_night:"per night",
+cap_warn:"This room fits up to {n} guests.",req_excluded:"Price on request, not in the total:",
+req_booking:"Request this booking",view_summary:"View summary",
+bk_hint:"Dates and guests come from the check-in bar at the top. Your selections and the total are in the summary.",
+added_to_summary:"Added to your summary",
+role_person:"Guests",role_adult:"Adults",role_child:"Children",role_rider:"Riders",role_passenger:"Passengers",
+sum_note:"Estimate only. Items marked price on request are not included. National Park or pier fees and extras may apply. The resort confirms the final price."
+});
+Object.assign(window.I18N.th,{
+sum_title:"สรุปการจองของคุณ",sum_sub:"ยอดรวมจะอัปเดตทันทีเมื่อคุณเลือก",sum_dates:"ช่วงเข้าพัก",sum_nights:"จำนวนคืน",
+sum_tours:"ทัวร์และกิจกรรม",sum_transfers:"รถรับส่ง",sub_room:"ค่าห้องพัก",sub_tours:"ค่าทัวร์",sub_transfers:"ค่ารถรับส่ง",
+grand:"ยอดรวมโดยประมาณ",on_request:"สอบถามราคา",on_request_short:"สอบถามราคา",
+none_room:"ยังไม่ได้เลือกห้อง กรุณาเลือกจากรายการ",none_tours:"ยังไม่ได้เลือกทัวร์",none_transfers:"ยังไม่ได้เลือกรถรับส่ง",
+select_room:"เลือกห้องนี้",selected:"✓ เลือกแล้ว (กดเพื่อยกเลิก)",add_trip:"เพิ่มในทริปของฉัน",remove:"ลบ",
+choose:"— เลือก —",choose_dest:"เลือกปลายทาง",choose_dates:"เลือกวันที่",one_way:"เที่ยวเดียว",round_trip:"ไป-กลับ (×2)",per_night:"ต่อคืน",
+cap_warn:"ห้องนี้พักได้สูงสุด {n} ท่าน",req_excluded:"สอบถามราคา ไม่รวมในยอดรวม:",
+req_booking:"ส่งคำขอจองนี้",view_summary:"ดูสรุป",
+bk_hint:"วันที่และจำนวนผู้เข้าพักใช้ค่าจากแถบเช็กอินด้านบน รายการที่เลือกและยอดรวมอยู่ในสรุปการจอง",
+added_to_summary:"เพิ่มในสรุปแล้ว",
+role_person:"ผู้ร่วมทริป",role_adult:"ผู้ใหญ่",role_child:"เด็ก",role_rider:"คนขับ",role_passenger:"คนซ้อน",
+sum_note:"เป็นราคาโดยประมาณ รายการที่ระบุว่าสอบถามราคาไม่รวมในยอดรวม อาจมีค่าธรรมเนียมอุทยานหรือท่าเรือและค่าใช้จ่ายอื่นเพิ่มเติม ทางรีสอร์ตจะยืนยันราคาสุดท้าย"
+});
+

@@ -39,5 +39,18 @@
   "notes": {
     "en": "Details are from the master price table.",
     "th": "รายละเอียดจากตารางราคาหลัก"
+  },
+  "pricing": {
+    "per": "person",
+    "tiers": [
+      {
+        "min": 1,
+        "price": 1000
+      },
+      {
+        "min": 2,
+        "price": 800
+      }
+    ]
   }
 }

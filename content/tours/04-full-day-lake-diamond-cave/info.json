@@ -197,5 +197,9 @@
   "notes": {
     "en": "The program may change slightly with the weather. On the way to the lake there is a short stop at 7-Eleven for cash, snacks and supplies.",
     "th": "โปรแกรมอาจปรับเล็กน้อยตามสภาพอากาศ ระหว่างทางไปเขื่อนจะแวะ 7-Eleven สั้นๆ สำหรับกดเงิน สองและของจำเป็น"
+  },
+  "pricing": {
+    "per": "person",
+    "price": 1500
   }
 }

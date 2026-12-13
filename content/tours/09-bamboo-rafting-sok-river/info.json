@@ -39,5 +39,9 @@
   "notes": {
     "en": "Details are from the master price table. A separate itinerary flyer was not among the files we could open.",
     "th": "รายละเอียดจากตารางราคาหลัก ยังไม่มีใบโปรแกรมแยกในไฟล์ที่ได้รับ"
+  },
+  "pricing": {
+    "per": "person",
+    "price": 800
   }
 }

@@ -63,5 +63,9 @@
   "notes": {
     "en": "The master table lists no 1-person price (฿800 per person at the 2-person rate). A poster we did not have as a file may list ฿1,200 / ฿800.",
     "th": "ตารางราคาหลักไม่มีราคา 1 ท่าน (฿800 ต่อท่าน ในเรท 2 คน) โปสเตอร์ที่ยังไม่มีไฟล์อาจระบุ ฿1,200 / ฿800"
+  },
+  "pricing": {
+    "per": "person",
+    "price": 800
   }
 }

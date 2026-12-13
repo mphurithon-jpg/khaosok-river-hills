@@ -241,5 +241,18 @@
   "notes": {
     "en": "The program may change slightly with the weather. Coral Cave has a moderately hard trail. The flyer describes the trip as child-friendly.",
     "th": "โปรแกรมอาจปรับเล็กน้อยตามสภาพอากาศ เส้นทางเข้าถ้ำปะการังค่อนข้างยากปานกลาง ใบโปรแกรมระบุว่าเหมาะกับเด็ก"
+  },
+  "pricing": {
+    "per": "person",
+    "tiers": [
+      {
+        "min": 1,
+        "price": 3200
+      },
+      {
+        "min": 2,
+        "price": 2500
+      }
+    ]
   }
 }

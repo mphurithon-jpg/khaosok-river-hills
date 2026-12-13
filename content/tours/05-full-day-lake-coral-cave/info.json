@@ -163,5 +163,9 @@
   "notes": {
     "en": "The program may change with the weather; the customer’s benefit comes first.",
     "th": "โปรแกรมอาจเปลี่ยนตามสภาพอากาศ โดยคำนึงถึงประโยชน์ของผู้ร่วมทัวร์เป็นหลัก"
+  },
+  "pricing": {
+    "per": "person",
+    "price": 1600
   }
 }
